@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Token Counter</title>
+    <meta
+      name="description"
+      content="A simple page for estimating how many tokens English text would use with an AI model."
+    />
+    <link rel="stylesheet" href="./assets/styles/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <h1>Token Counter</h1>
+        <p>Estimate the token count for English text before sending it to an AI model.</p>
+      </header>
+
+      <nav class="menu" aria-label="Page navigation">
+        <a href="./index.html">Dashboard</a>
+        <a href="./pages/how-it-works.html">How It Works</a>
+        <a href="./tokenCounter.html">Token Counter</a>
+      </nav>
+
+      <main>
+        <section id="tokenCounter" class="box">
+          <h2>Token Counter</h2>
+          <p>Paste any English text below to estimate how many tokens it would consume when sent to an AI model.</p>
+          <textarea id="inputText" rows="6" placeholder="Type or paste your text here..."></textarea>
+          <div id="stats">
+            <span id="stat-chars">Characters: 0</span>
+            <span id="stat-words">Words: 0</span>
+            <span id="stat-tokens">Estimated tokens: 0</span>
+          </div>
+          <div class="history-actions">
+            <button id="save-btn">Save Snapshot</button>
+            <button id="clear-history-btn">Clear History</button>
+          </div>
+          <ul id="history-list"></ul>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Sources used for the model data: <a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noreferrer">OpenAI Models</a>, <a href="https://platform.claude.com/docs/en/docs/about-claude/models" target="_blank" rel="noreferrer">Anthropic Models</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">Google Gemini Pricing</a>, and <a href="https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12" target="_blank" rel="noreferrer">Mistral Large 3</a>.
+        </p>
+        <p>Prices change often, so check the official docs if you need the latest numbers.</p>
+      </footer>
+    </div>
+
+    <script src="./tokenCounter.js"></script>
+  </body>
+</html>
