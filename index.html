@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Dashboard</title>
+    <meta
+      name="description"
+      content="A semantic dashboard that explains LLMs, tokens, and compares major models side by side."
+    />
+    <link rel="stylesheet" href="./assets/styles/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <h1>LLM Dashboard</h1>
+        <p>
+          This page explains what an LLM is, what tokens are, and compares a few current models.
+        </p>
+      </header>
+
+      <nav class="menu" aria-label="Section navigation">
+        <a href="./index.html">Dashboard</a>
+        <a href="#what-is-llm">What is an LLM?</a>
+        <a href="#what-is-token">What is a Token?</a>
+        <a href="#comparison">LLM Comparison</a>
+        <a href="#model-cards">Model Cards</a>
+        <a href="./pages/how-it-works.html">How It Works</a>
+        <a href="./tokenCounter.html">Token Counter</a>
+      </nav>
+
+      <main>
+        <section id="what-is-llm" class="box">
+          <h2>What is an LLM?</h2>
+          <p>
+            LLM stands for <strong>Large Language Model</strong>. It is an AI system trained on large amounts of text so it can learn patterns in language, code, and other writing.
+          </p>
+          <p>
+            When you type a prompt, the model guesses the next token again and again until it builds a full answer. Real examples are <strong>GPT-5.5</strong> from OpenAI, <strong>Claude Sonnet</strong> from Anthropic, <strong>Gemini</strong> from Google, and <strong>Mistral Large</strong> from Mistral.
+          </p>
+        </section>
+
+        <section id="what-is-token" class="box">
+          <h2>What is a Token?</h2>
+          <p>
+            A token is a piece of text the model reads or writes. In English, one token is often about 3 to 4 characters, or roughly three-quarters of a word, but the exact split depends on the model.
+          </p>
+          <p>
+            Tokens matter because context windows and pricing are measured in tokens. For example, <em>Hello, world!</em> may split into <strong>Hello</strong>, <strong>,</strong>, <strong> world</strong>, and <strong>!</strong>. English usually uses fewer tokens than Azerbaijani for the same idea, because Azerbaijani words often carry more meaning in one longer word.
+          </p>
+        </section>
+
+        <section id="comparison" class="box table-box">
+          <h2>LLM Comparison</h2>
+          <table>
+            <caption>
+              Selected models compared by context window, price, and reasoning.
+            </caption>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Provider</th>
+                <th>Context</th>
+                <th>Input Price</th>
+                <th>Output Price</th>
+                <th>Reasoning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>GPT-5.5</td>
+                <td>OpenAI</td>
+                <td>1M</td>
+                <td>$5.00</td>
+                <td>$30.00</td>
+                <td class="yes">yes</td>
+              </tr>
+              <tr>
+                <td>GPT-5.4-mini</td>
+                <td>OpenAI</td>
+                <td>400K</td>
+                <td>$0.75</td>
+                <td>$4.50</td>
+                <td class="yes">yes</td>
+              </tr>
+              <tr>
+                <td>Claude Sonnet 4.6</td>
+                <td>Anthropic</td>
+                <td>1M</td>
+                <td>$3.00</td>
+                <td>$15.00</td>
+                <td class="yes">yes</td>
+              </tr>
+              <tr>
+                <td>Gemini 2.5 Flash</td>
+                <td>Google</td>
+                <td>1M</td>
+                <td>$0.30</td>
+                <td>$2.50</td>
+                <td class="yes">yes</td>
+              </tr>
+              <tr>
+                <td>Mistral Large 3</td>
+                <td>Mistral</td>
+                <td>256K</td>
+                <td>$0.50</td>
+                <td>$1.50</td>
+                <td class="no">no</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="model-cards" class="box">
+          <h2>Model Cards</h2>
+          <div class="cards-grid">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-provider">OpenAI</span>
+                <span class="card-reasoning reasoning-yes">Reasoning</span>
+              </div>
+              <h3>GPT-5.5</h3>
+              <p>Best for advanced coding and deep analysis.</p>
+              <ul class="card-specs">
+                <li><span>Context</span><span>1M</span></li>
+                <li><span>Input</span><span>$5 / 1M</span></li>
+                <li><span>Output</span><span>$30 / 1M</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-provider">OpenAI</span>
+                <span class="card-reasoning reasoning-yes">Reasoning</span>
+              </div>
+              <h3>GPT-5.4-mini</h3>
+              <p>Best for fast and cheaper everyday tasks.</p>
+              <ul class="card-specs">
+                <li><span>Context</span><span>400K</span></li>
+                <li><span>Input</span><span>$0.75 / 1M</span></li>
+                <li><span>Output</span><span>$4.50 / 1M</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-provider">Anthropic</span>
+                <span class="card-reasoning reasoning-yes">Reasoning</span>
+              </div>
+              <h3>Claude Sonnet 4.6</h3>
+              <p>Best for long documents and writing help.</p>
+              <ul class="card-specs">
+                <li><span>Context</span><span>1M</span></li>
+                <li><span>Input</span><span>$3 / 1M</span></li>
+                <li><span>Output</span><span>$15 / 1M</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-provider">Google</span>
+                <span class="card-reasoning reasoning-yes">Reasoning</span>
+              </div>
+              <h3>Gemini 2.5 Flash</h3>
+              <p>Best for quick multimodal work.</p>
+              <ul class="card-specs">
+                <li><span>Context</span><span>1M</span></li>
+                <li><span>Input</span><span>$0.30 / 1M</span></li>
+                <li><span>Output</span><span>$2.50 / 1M</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-provider">Mistral</span>
+                <span class="card-reasoning reasoning-no">No reasoning</span>
+              </div>
+              <h3>Mistral Large 3</h3>
+              <p>Best for efficient multilingual tasks.</p>
+              <ul class="card-specs">
+                <li><span>Context</span><span>256K</span></li>
+                <li><span>Input</span><span>$0.50 / 1M</span></li>
+                <li><span>Output</span><span>$1.50 / 1M</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Sources used for the model data: <a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noreferrer">OpenAI Models</a>, <a href="https://platform.claude.com/docs/en/docs/about-claude/models" target="_blank" rel="noreferrer">Anthropic Models</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">Google Gemini Pricing</a>, and <a href="https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12" target="_blank" rel="noreferrer">Mistral Large 3</a>.
+        </p>
+        <p>Prices change often, so check the official docs if you need the latest numbers.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How an LLM Works</title>
+    <meta
+      name="description"
+      content="A timeline explaining how a large language model processes a prompt."
+    />
+    <link rel="stylesheet" href="../assets/styles/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <h1>How an LLM Works</h1>
+        <p>Follow the journey from a user prompt to a generated answer.</p>
+      </header>
+
+      <nav class="menu" aria-label="Page navigation">
+        <a href="../index.html">Dashboard</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="#timeline">Timeline</a>
+        <a href="../tokenCounter.html">Token Counter</a>
+      </nav>
+
+      <main>
+        <section id="timeline" class="box">
+          <h2>Prompt Processing Timeline</h2>
+
+          <ol class="timeline">
+            <li class="timeline-step">
+              <div class="step-marker">1</div>
+              <div class="step-content">
+                <h3>User Input</h3>
+                <p>The user types a prompt into the interface.</p>
+              </div>
+            </li>
+            <li class="timeline-step">
+              <div class="step-marker">2</div>
+              <div class="step-content">
+                <h3>Tokenisation</h3>
+                <p>The prompt is split into tokens so the model can read it in small pieces.</p>
+              </div>
+            </li>
+            <li class="timeline-step">
+              <div class="step-marker">3</div>
+              <div class="step-content">
+                <h3>Embedding</h3>
+                <p>Each token becomes a vector, which is a list of numbers that represents meaning.</p>
+              </div>
+            </li>
+            <li class="timeline-step">
+              <div class="step-marker">4</div>
+              <div class="step-content">
+                <h3>Attention Layers</h3>
+                <p>The model compares tokens with each other to understand context and relationships.</p>
+              </div>
+            </li>
+            <li class="timeline-step">
+              <div class="step-marker">5</div>
+              <div class="step-content">
+                <h3>Prediction</h3>
+                <p>The model predicts the most useful next token.</p>
+              </div>
+            </li>
+            <li class="timeline-step">
+              <div class="step-marker">6</div>
+              <div class="step-content">
+                <h3>Output Generation</h3>
+                <p>The model repeats prediction until it creates a complete response.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Sources used for the model data: <a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noreferrer">OpenAI Models</a>, <a href="https://platform.claude.com/docs/en/docs/about-claude/models" target="_blank" rel="noreferrer">Anthropic Models</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">Google Gemini Pricing</a>, and <a href="https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12" target="_blank" rel="noreferrer">Mistral Large 3</a>.
+        </p>
+        <p>Prices change often, so check the official docs if you need the latest numbers.</p>
+      </footer>
+    </div>
+  </body>
+</html>
