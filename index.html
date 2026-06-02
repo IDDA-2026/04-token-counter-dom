@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EruAI — LLM Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header hero">
+      <div class="hero__fx" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__scanlines"></span>
+      </div>
+      <div class="hero__inner">
+        <p class="hero__badge pixel-text">*&nbsp;LLM DASHBOARD&nbsp;·&nbsp;SYS.ONLINE&nbsp;*</p>
+        <h1 class="hero__title pixel-text">EruAI</h1>
+        <p class="hero__tagline pixel-text">
+          Your desk-side guide to large language models
+        </p>
+        <p class="hero__lead pixel-text">
+          EruAI brings together the essentials—what LLMs are, how tokens shape
+          cost and context, and how today’s leading models compare on price and
+          capabilities. Whether you are choosing a model for a project or learning
+          the basics, everything here is laid out in clear, structured sections.
+        </p>
+        <div class="hero__divider" aria-hidden="true">
+          <span></span><span class="hero__divider-icon">◆</span><span></span>
+        </div>
+        <p class="hero__scroll pixel-text">
+          <a href="#what-is-llm">▼ SCROLL TO EXPLORE ▼</a>
+        </p>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#what-is-llm">What is an LLM?</a></li>
+        <li><a href="#what-is-token">What is a Token?</a></li>
+        <li><a href="#comparison">LLM Comparison</a></li>
+        <li><a href="#model-cards">Model Cards</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="tokenCounter.html">Token Counter</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="what-is-llm" class="content-section">
+        <h2>What is an LLM?</h2>
+        <p>
+          <strong>LLM</strong> stands for <strong>Large Language Model</strong>.
+          It is a type of artificial intelligence trained on vast amounts of
+          text from books, websites, code, and other sources. During training,
+          the model learns statistical patterns in language—how words and
+          phrases tend to follow one another.
+        </p>
+        <p>
+          At its core, an LLM works by predicting the next token (a small unit
+          of text) given everything that came before. When you send a prompt, the
+          model generates a response one token at a time, choosing the most
+          likely continuation at each step. This process powers chatbots,
+          summarizers, translators, and many other text-based tools.
+        </p>
+        <p>
+          Two widely used real-world examples are
+          <strong>GPT-5.4</strong> by OpenAI and
+          <strong>Claude Sonnet 4.6</strong> by Anthropic. Both are general-purpose
+          models that can answer questions, write code, analyze documents, and
+          assist with creative writing.
+        </p>
+      </section>
+
+      <section id="what-is-token" class="content-section">
+        <h2>What is a Token?</h2>
+        <p>
+          A <strong>token</strong> is a chunk of text that an LLM reads and
+          writes—not necessarily a whole word. On average, one token is roughly
+          3–4 characters, or about three-quarters of a word in English. Common
+          words like "hello" may be a single token, while longer or rare words
+          are often split into several.
+        </p>
+        <p>
+          Tokens matter because they are the unit used to measure
+          <strong>context windows</strong> (how much text a model can handle in
+          one request) and <strong>pricing</strong> (providers charge per
+          million input and output tokens). Knowing your token count helps you
+          estimate cost and stay within a model's limits.
+        </p>
+        <p>
+          For example, the sentence <em>"Hello, world!"</em> might be tokenized
+          roughly as: <code>["Hello", ",", " world", "!"]</code>—four tokens in
+          total, depending on the tokenizer used by the model.
+        </p>
+        <p>
+          Tokenization also varies by language. English text tends to pack more
+          meaning per token because many tokenizers were trained primarily on
+          English. The same idea in Azerbaijani often requires <strong>more
+          tokens</strong> for the same message—for instance, a short greeting
+          like "Salam, dünya!" can use more tokens than "Hello, world!" because
+          subword splits are less efficient for languages with less training
+          data. That means Azerbaijani text can consume more of your context
+          window and cost more per message than equivalent English text.
+        </p>
+      </section>
+
+      <section id="comparison" class="content-section content-section--wide">
+        <h2>LLM Comparison</h2>
+        <div class="comparison">
+          <div class="comparison__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Provider</th>
+                  <th>Context Window</th>
+                  <th>Input</th>
+                  <th>Output</th>
+                  <th>Reasoning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>GPT-5.4</td>
+                  <td>OpenAI</td>
+                  <td>1M</td>
+                  <td>$2.50</td>
+                  <td>$15.00</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>o4-mini</td>
+                  <td>OpenAI</td>
+                  <td>200K</td>
+                  <td>$1.10</td>
+                  <td>$4.40</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Claude Sonnet 4.6</td>
+                  <td>Anthropic</td>
+                  <td>1M</td>
+                  <td>$3.00</td>
+                  <td>$15.00</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Claude Opus 4.7</td>
+                  <td>Anthropic</td>
+                  <td>1M</td>
+                  <td>$5.00</td>
+                  <td>$25.00</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Gemini 3.1 Pro Preview</td>
+                  <td>Google</td>
+                  <td>1M</td>
+                  <td>$2.00</td>
+                  <td>$12.00</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>Gemini 2.5 Flash</td>
+                  <td>Google</td>
+                  <td>1M</td>
+                  <td>$0.30</td>
+                  <td>$2.50</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>DeepSeek V4 Flash</td>
+                  <td>DeepSeek</td>
+                  <td>1M</td>
+                  <td>$0.14</td>
+                  <td>$0.28</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>DeepSeek V4 Pro</td>
+                  <td>DeepSeek</td>
+                  <td>1M</td>
+                  <td>$0.44</td>
+                  <td>$0.87</td>
+                  <td class="yes">✓</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="comparison__info">
+            <p>
+              Compare leading models side by side: context window size, API
+              pricing per million tokens, and whether reasoning modes are
+              supported.
+            </p>
+            <p>
+              Figures reflect standard API pricing in USD (May 2026) from
+              official provider docs. Tiered models use the &le;200K prompt
+              rate where applicable. DeepSeek V4 Pro shows current promotional
+              pricing. The Reasoning column marks models with a dedicated
+              thinking or reasoning mode (e.g. OpenAI <code>reasoning.effort</code>,
+              Claude extended thinking, Gemini thinking budgets, DeepSeek thinking mode).
+              Always confirm live rates before you ship or budget.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="model-cards" class="content-section content-section--wide">
+        <h2>Model Cards</h2>
+        <p class="section-intro">
+          A visual gallery to compare LLMs at a glance—each card shows the provider,
+          model name, what it is best for, context window, pricing per million tokens,
+          and whether reasoning mode is supported.
+        </p>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-provider">OpenAI</span>
+              <span class="card-reasoning reasoning-yes">Reasoning</span>
+            </div>
+            <h3 class="card-name">GPT-5.4</h3>
+            <p class="card-tagline">Flagship model with configurable reasoning effort for coding, analysis, and agents.</p>
+            <ul class="card-specs">
+              <li><span class="spec-label">Context</span><span class="spec-value">1M</span></li>
+              <li><span class="spec-label">Input</span><span class="spec-value">$2.50 / 1M</span></li>
+              <li><span class="spec-label">Output</span><span class="spec-value">$15.00 / 1M</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-provider">OpenAI</span>
+              <span class="card-reasoning reasoning-yes">Reasoning</span>
+            </div>
+            <h3 class="card-name">o4-mini</h3>
+            <p class="card-tagline">Compact reasoning model for math, logic, and step-by-step problem solving.</p>
+            <ul class="card-specs">
+              <li><span class="spec-label">Context</span><span class="spec-value">200K</span></li>
+              <li><span class="spec-label">Input</span><span class="spec-value">$1.10 / 1M</span></li>
+              <li><span class="spec-label">Output</span><span class="spec-value">$4.40 / 1M</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-provider">Anthropic</span>
+              <span class="card-reasoning reasoning-yes">Reasoning</span>
+            </div>
+            <h3 class="card-name">Claude Sonnet 4.6</h3>
+            <p class="card-tagline">Balanced speed and intelligence for everyday agents and document work.</p>
+            <ul class="card-specs">
+              <li><span class="spec-label">Context</span><span class="spec-value">1M</span></li>
+              <li><span class="spec-label">Input</span><span class="spec-value">$3.00 / 1M</span></li>
+              <li><span class="spec-label">Output</span><span class="spec-value">$15.00 / 1M</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-provider">Anthropic</span>
+              <span class="card-reasoning reasoning-yes">Reasoning</span>
+            </div>
+            <h3 class="card-name">Claude Opus 4.7</h3>
+            <p class="card-tagline">Top-tier depth for research, complex coding, and highest-stakes tasks.</p>
+            <ul class="card-specs">
+              <li><span class="spec-label">Context</span><span class="spec-value">1M</span></li>
+              <li><span class="spec-label">Input</span><span class="spec-value">$5.00 / 1M</span></li>
+              <li><span class="spec-label">Output</span><span class="spec-value">$25.00 / 1M</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-provider">Google</span>
+              <span class="card-reasoning reasoning-yes">Reasoning</span>
+            </div>
+            <h3 class="card-name">Gemini 3.1 Pro Preview</h3>
+            <p class="card-tagline">Preview flagship with strong multimodal and long-context capabilities.</p>
+            <ul class="card-specs">
+              <li><span class="spec-label">Context</span><span class="spec-value">1M</span></li>
+              <li><span class="spec-label">Input</span><span class="spec-value">$2.00 / 1M</span></li>
+              <li><span class="spec-label">Output</span><span class="spec-value">$12.00 / 1M</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-provider">Google</span>
+              <span class="card-reasoning reasoning-yes">Reasoning</span>
+            </div>
+            <h3 class="card-name">Gemini 2.5 Flash</h3>
+            <p class="card-tagline">Fast, affordable responses for chatbots and high-volume applications.</p>
+            <ul class="card-specs">
+              <li><span class="spec-label">Context</span><span class="spec-value">1M</span></li>
+              <li><span class="spec-label">Input</span><span class="spec-value">$0.30 / 1M</span></li>
+              <li><span class="spec-label">Output</span><span class="spec-value">$2.50 / 1M</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-provider">DeepSeek</span>
+              <span class="card-reasoning reasoning-yes">Reasoning</span>
+            </div>
+            <h3 class="card-name">DeepSeek V4 Flash</h3>
+            <p class="card-tagline">Ultra-low-cost option for bulk inference and lightweight assistants.</p>
+            <ul class="card-specs">
+              <li><span class="spec-label">Context</span><span class="spec-value">1M</span></li>
+              <li><span class="spec-label">Input</span><span class="spec-value">$0.14 / 1M</span></li>
+              <li><span class="spec-label">Output</span><span class="spec-value">$0.28 / 1M</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-provider">DeepSeek</span>
+              <span class="card-reasoning reasoning-yes">Reasoning</span>
+            </div>
+            <h3 class="card-name">DeepSeek V4 Pro</h3>
+            <p class="card-tagline">Strong reasoning at aggressive pricing for budget-conscious production apps.</p>
+            <ul class="card-specs">
+              <li><span class="spec-label">Context</span><span class="spec-value">1M</span></li>
+              <li><span class="spec-label">Input</span><span class="spec-value">$0.44 / 1M</span></li>
+              <li><span class="spec-label">Output</span><span class="spec-value">$0.87 / 1M</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer explore">
+      <div class="hero__fx" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__scanlines"></span>
+      </div>
+      <div class="hero__inner explore__inner">
+        <p class="hero__badge pixel-text">*&nbsp;EXPLORE.LINKS&nbsp;·&nbsp;SYS.ONLINE&nbsp;*</p>
+        <h2 class="explore__title pixel-text">Explore More</h2>
+        <p class="explore__hint pixel-text">
+          Dive deeper — official pricing pages and benchmarks live here.
+        </p>
+        <div class="hero__divider" aria-hidden="true">
+          <span></span><span class="hero__divider-icon">◆</span><span></span>
+        </div>
+        <ul class="explore__grid">
+          <li>
+            <a class="explore__btn pixel-text" href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer">
+              <span class="explore__btn-arrow" aria-hidden="true">▶</span>
+              OpenAI
+            </a>
+          </li>
+          <li>
+            <a class="explore__btn pixel-text" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">
+              <span class="explore__btn-arrow" aria-hidden="true">▶</span>
+              Anthropic
+            </a>
+          </li>
+          <li>
+            <a class="explore__btn pixel-text" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">
+              <span class="explore__btn-arrow" aria-hidden="true">▶</span>
+              Gemini
+            </a>
+          </li>
+          <li>
+            <a class="explore__btn pixel-text" href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">
+              <span class="explore__btn-arrow" aria-hidden="true">▶</span>
+              DeepSeek
+            </a>
+          </li>
+          <li>
+            <a class="explore__btn pixel-text" href="https://artificialanalysis.ai" target="_blank" rel="noopener noreferrer">
+              <span class="explore__btn-arrow" aria-hidden="true">▶</span>
+              Artificial Analysis
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
