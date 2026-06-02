@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EruAI — How It Works</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-timeline">
+    <header class="site-header hero hero--sub">
+      <div class="hero__fx" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__scanlines"></span>
+      </div>
+      <div class="hero__inner">
+        <p class="hero__badge pixel-text">*&nbsp;DEEP DIVE&nbsp;·&nbsp;SYS.ONLINE&nbsp;*</p>
+        <h1 class="hero__title pixel-text">EruAI</h1>
+        <p class="hero__tagline pixel-text">How an LLM processes your prompt</p>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="index.html#what-is-llm">What is an LLM?</a></li>
+        <li><a href="index.html#what-is-token">What is a Token?</a></li>
+        <li><a href="index.html#comparison">LLM Comparison</a></li>
+        <li><a href="index.html#model-cards">Model Cards</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="tokenCounter.html">Token Counter</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="timeline">
+        <h2>From Prompt to Response</h2>
+        <p class="section-intro">
+          Every answer you get from an LLM follows the same pipeline. This timeline
+          walks through the six stages—from your first keystroke to the final
+          generated text.
+        </p>
+        <ol class="timeline">
+          <li class="timeline-step">
+            <div class="step-marker">1</div>
+            <div class="step-content">
+              <h3>User Input</h3>
+              <p>
+                The user types a prompt into the interface—a question, instruction,
+                or block of text that tells the model what to do next.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">2</div>
+            <div class="step-content">
+              <h3>Tokenisation</h3>
+              <p>
+                The raw text is split into tokens—small chunks the model can
+                process. Each token is mapped to a numeric ID from the model’s
+                vocabulary.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">3</div>
+            <div class="step-content">
+              <h3>Embedding</h3>
+              <p>
+                Each token ID is converted into a dense vector (an embedding) that
+                captures semantic meaning. Similar words end up close together in
+                this high-dimensional space.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">4</div>
+            <div class="step-content">
+              <h3>Attention Layers</h3>
+              <p>
+                Transformer layers let each token attend to every other token in the
+                sequence, building context about relationships, grammar, and intent
+                across the full prompt.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">5</div>
+            <div class="step-content">
+              <h3>Prediction</h3>
+              <p>
+                The model outputs a probability distribution over the entire
+                vocabulary for the next token—weighted guesses based on everything
+                learned during training and the current context.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">6</div>
+            <div class="step-content">
+              <h3>Output Generation</h3>
+              <p>
+                The highest-probability token is selected (with optional sampling),
+                appended to the response, and the cycle repeats until a stop
+                condition—producing the final answer you read on screen.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer explore explore--compact">
+      <div class="hero__fx" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__scanlines"></span>
+      </div>
+      <div class="hero__inner explore__inner">
+        <p class="hero__badge pixel-text">*&nbsp;END OF LINE&nbsp;·&nbsp;SYS.ONLINE&nbsp;*</p>
+        <a class="explore__btn explore__btn--solo pixel-text" href="index.html">
+          <span class="explore__btn-arrow" aria-hidden="true">◀</span>
+          Back to Dashboard
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

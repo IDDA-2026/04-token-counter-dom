@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EruAI — Token Counter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header hero hero--sub">
+      <div class="hero__fx" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__scanlines"></span>
+      </div>
+      <div class="hero__inner">
+        <p class="hero__badge pixel-text">*&nbsp;TOKEN LAB&nbsp;·&nbsp;SYS.ONLINE&nbsp;*</p>
+        <h1 class="hero__title pixel-text">EruAI</h1>
+        <p class="hero__tagline pixel-text">Token Counter</p>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="tokenCounter.html">Token Counter</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="tokenCounter" class="content-section">
+        <h2>Token Counter</h2>
+        <p>
+          Paste any English text below to estimate how many tokens it would consume
+          when sent to an AI model.
+        </p>
+        <textarea
+          id="inputText"
+          rows="6"
+          placeholder="Type or paste your text here..."
+        ></textarea>
+        <div id="stats">
+          <span id="stat-chars">Characters: 0</span>
+          <span id="stat-words">Words: 0</span>
+          <span id="stat-tokens">Estimated tokens: 0</span>
+        </div>
+        <div class="token-counter__actions">
+          <button type="button" id="save-btn" class="token-counter__btn pixel-text" disabled>
+            Save Snapshot
+          </button>
+          <button
+            type="button"
+            id="clear-btn"
+            class="token-counter__btn token-counter__btn--secondary pixel-text"
+          >
+            Clear History
+          </button>
+        </div>
+        <p id="peak-tokens"></p>
+        <ul id="history-list"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer explore explore--compact">
+      <div class="hero__fx" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__scanlines"></span>
+      </div>
+      <div class="hero__inner explore__inner">
+        <p class="hero__badge pixel-text">*&nbsp;END OF LINE&nbsp;·&nbsp;SYS.ONLINE&nbsp;*</p>
+        <a class="explore__btn explore__btn--solo pixel-text" href="index.html">
+          <span class="explore__btn-arrow" aria-hidden="true">◀</span>
+          Back to Dashboard
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="dom.js"></script>
+  </body>
+</html>
